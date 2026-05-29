@@ -14,10 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install LibreOffice
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-calc
+
       - name: Convert XLSX to PDF
         run: |
           mkdir -p output
-          soffice --headless --norestore --convert-to pdf --outdir output "${{ inputs.xlsx_file }}"
+          libreoffice --headless --norestore --convert-to pdf --outdir output "${{ inputs.xlsx_file }}"
+          ls -la output/
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
